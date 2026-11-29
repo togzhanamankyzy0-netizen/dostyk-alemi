@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Достық әлемі – Friendship World</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html.dark{color-scheme:dark}
+body{font-family:Nunito,system-ui,sans-serif;color:#1e293b;min-height:100vh;background:linear-gradient(135deg,#ede9fe,#fce7f3 50%,#dbeafe) fixed;overflow-x:hidden}
+html.dark body{color:#f1f5f9;background:linear-gradient(135deg,#1e1b3a,#2b1d3f 50%,#172554) fixed}
+button{font:inherit;cursor:pointer;color:inherit}
+.glass{border-radius:24px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.55);box-shadow:0 8px 40px rgba(139,124,246,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html.dark .glass{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.09)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:12px 24px;font-weight:800;color:#fff;background:linear-gradient(90deg,#8b5cf6,#f472b6);box-shadow:0 6px 18px rgba(139,92,246,.4);transition:.2s;text-decoration:none}
+.btn:hover{transform:scale(1.05)}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.ghost{display:inline-flex;align-items:center;gap:6px;border:1px solid #c4b5fd;background:rgba(255,255,255,.5);color:#6d28d9;border-radius:99px;padding:8px 16px;font-weight:700;transition:.2s}
+html.dark .ghost{background:rgba(255,255,255,.1);color:#ddd6fe;border-color:rgba(167,139,250,.4)}.ghost:hover{background:rgba(255,255,255,.85)}
+.input{width:100%;border:1px solid #ddd6fe;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 14px;font:inherit;color:inherit;outline:none;margin-top:4px}
+html.dark .input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}.input:focus{box-shadow:0 0 0 4px rgba(167,139,250,.4)}
+:focus-visible{outline:3px solid #8b7cf6;outline-offset:2px}
+header{position:fixed;top:12px;left:12px;right:12px;z-index:40}
+nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}
+.logo{font-weight:900;font-size:1.15rem;text-decoration:none;color:inherit;white-space:nowrap}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:6px 12px;border-radius:99px;font-weight:700;font-size:.85rem;text-decoration:none;color:inherit}
+.links a:hover{background:rgba(255,255,255,.6)}html.dark .links a:hover{background:rgba(255,255,255,.1)}
+.links a.on{background:#8b5cf6;color:#fff}
+.tools{display:flex;gap:6px}#burger{display:none}
+@media(max-width:1020px){.links{display:none;position:absolute;top:62px;left:0;right:0;padding:12px;grid-template-columns:1fr 1fr;border-radius:24px}.links.open{display:grid}#burger{display:inline-flex}}
+main{position:relative;z-index:1;max-width:1150px;margin:auto;padding:110px 16px 50px;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+h1{font-weight:900;letter-spacing:-.02em}
+.head{text-align:center;margin-bottom:28px}.head h1{font-size:clamp(1.9rem,5vw,3rem)}.head p{max-width:520px;margin:10px auto 0;opacity:.75}
+.wrap{max-width:680px;margin:auto}.pad{padding:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{padding:24px;text-decoration:none;color:inherit;display:block;transition:.25s}.card:hover{transform:translateY(-5px)}
+.card b{display:block;font-size:1.2rem;font-weight:800;margin:8px 0 4px}.card span{font-size:.9rem;opacity:.75}
+.big{font-size:2rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px 0}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1}.hero p{margin:18px 0 28px;font-size:1.15rem;opacity:.8}
+.art{position:relative;height:340px;display:flex;align-items:center;justify-content:center;font-size:7rem}
+.art:before{content:"";position:absolute;inset:10px;border-radius:50%;background:linear-gradient(135deg,#c4b5fd,#fbcfe8,#bfdbfe);opacity:.85}
+.art i{position:absolute;font-style:normal;font-size:3rem;width:100px;height:100px;display:flex;align-items:center;justify-content:center;border-radius:50%;animation:float 5s ease-in-out infinite}
+.pulse{animation:pulse 2.2s infinite;display:inline-block}@keyframes pulse{50%{transform:scale(1.07)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.art{height:260px;font-size:5rem}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px;text-align:center;padding:30px;margin-top:36px}
+.stats b{display:block;font-size:2.4rem;font-weight:900;color:#7c3aed}html.dark .stats b{color:#c4b5fd}
+.bar{height:12px;border-radius:99px;background:rgba(196,181,253,.5);overflow:hidden}.bar div{height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#f472b6);transition:width .5s}
+.opt{display:flex;justify-content:space-between;width:100%;text-align:left;border:2px solid #ddd6fe;background:rgba(255,255,255,.6);border-radius:16px;padding:12px 16px;font-weight:700;margin-top:10px;transition:.2s}
+html.dark .opt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}.opt:hover:not(:disabled){border-color:#8b5cf6}
+.opt.ok{border-color:#34d399;background:#d1fae5}.opt.bad{border-color:#fb7185;background:#ffe4e6}html.dark .opt.ok{background:rgba(52,211,153,.2)}html.dark .opt.bad{background:rgba(251,113,133,.2)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.mt{margin-top:20px}.c{text-align:center}
+.tag{display:inline-block;border-radius:99px;padding:4px 14px;background:#ede9fe;color:#6d28d9;font-weight:700;font-size:.85rem;margin:3px}
+html.dark .tag{background:rgba(139,92,246,.25);color:#ddd6fe}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;perspective:900px;max-width:480px;margin:auto}
+.mc{aspect-ratio:1;border:0;background:none;padding:0}.mi{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.mc.up .mi{transform:rotateY(180deg)}
+.mi>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(1.6rem,6vw,2.6rem)}
+.mi .f{background:linear-gradient(135deg,#a78bfa,#f9a8d4);color:#fff}.mi .b{transform:rotateY(180deg);background:rgba(255,255,255,.85)}html.dark .mi .b{background:rgba(255,255,255,.15)}
+.mc.m .b{box-shadow:0 0 0 4px #6ee7b7}
+.pill{padding:8px 16px;font-weight:700;font-size:.9rem;display:inline-block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.pc{border-radius:24px;padding:30px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;color:#1e293b;box-shadow:0 20px 50px rgba(0,0,0,.2);max-width:440px;margin:auto;width:100%}
+.pc p{white-space:pre-wrap;word-break:break-word;font-size:1.1rem;font-weight:700;margin-top:10px}
+.err{color:#e11d48;font-weight:700;font-size:.9rem;margin-top:8px}
+label{font-weight:800}.stack>*+*{margin-top:16px}
+.av{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#f472b6);color:#fff;font-size:2.2rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.board div{display:flex;justify-content:space-between;padding:12px 20px;font-weight:700;border-bottom:1px solid rgba(139,92,246,.15)}.board .me{background:rgba(167,139,250,.2)}
+.fl{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fl i{position:absolute;font-style:normal;opacity:.35;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-24px) rotate(12deg)}}
+.cf{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.cf i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 20px;font-weight:800;animation:fade .3s}
+footer{text-align:center;font-size:.85rem;opacity:.65;padding:0 16px 30px;position:relative;z-index:1}
+#load{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,#ede9fe,#fce7f3);transition:opacity .4s}
+html.dark #load{background:#1e1b3a}#load span{animation:pulse .9s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body *{visibility:hidden}.print-area,.print-area *{visibility:visible}.print-area{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="load"><span>💜</span></div>
+<div class="fl" aria-hidden="true"></div>
+<header><nav class="glass"><a class="logo" href="#/">💜 Достық әлемі</a><div class="links glass" id="links"></div>
+<div class="tools"><button class="ghost" id="snd" aria-label="Дыбыс"></button><button class="ghost" id="thm" aria-label="Тақырып"></button><button class="ghost" id="burger" aria-label="Мәзір">☰</button></div></nav></header>
+<main id="app"></main>
+<footer>© <span id="yr"></span> Достық әлемі · Университеттің қорытынды жобасы · Барлық деректер тек сіздің браузеріңізде сақталады</footer>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script>
+/* ---------- DATA ---------- */
+const QUIZ=[
+['Шынайы дос қашан ең қажет?',['Қиын сәтте қасыңда болғанда','Тек қуанышты күнде','Ақша керек болғанда','Тек демалыс күндері']],
+['Досың қателессе, қалай әрекет еткен дұрыс?',['Сыпайы түсіндіріп, көмектесу','Басқаларға айту','Мазақтау','Сөйлеспей қою']],
+['«Досы көптің ...» мақалын жалғастыр.',['жолы көп','ойы көп','үйі көп','сөзі көп']],
+['Достықтың негізі не?',['Сенім мен құрмет','Қызғаныш','Бәсеке','Қорқыныш']],
+['Досың саған сырын айтты. Не істейсің?',['Сырды сақтаймын','Басқаға айтамын','Желіге жазамын','Күлемін']],
+['Досың жетістікке жетсе, не істейсің?',['Шын жүректен құттықтаймын','Қызғанамын','Байқамаған боламын','Кемшілігін іздеймін']],
+['Достар арасында дау туса, ең дұрыс жол қайсы?',['Сабырмен ашық сөйлесу','Мәңгі сөйлеспеу','Досты жаман атау','Хабарласуды тоқтату']],
+['Дос сенің қатеңді сыпайы айтса, не істейсің?',['Кеңес деп қабылдаймын','Ашуланамын','Кек сақтаймын','Кінәлаймын']],
+['Досың жалғыз қалса, қалай жасау керек?',['Жанына барып қолдау көрсету','Көрмегенсіп өту','Күлу','Ұмыту']],
+['Қайсысы достықты нығайтады?',['Уәдені орындау','Өтірік айту','Кекету','Сыр жариялау']],
+['Жаңа келген адамға қалай қарау керек?',['Жылы қарсы алып, танысу','Менсінбеу','Мазақ ету','Алшақ жүру']],
+['«Бірлік бар жерде – тірлік бар» нені білдіреді?',['Ынтымақ өмірге береке әкеледі','Жалғыз жүрген тиімді','Бәсеке маңызды','Бәрі ұқсас болу керек']],
+['Досың өкініп кешірім сұраса, не істейсің?',['Шын болса, кешіре білемін','Мәңгі кек сақтаймын','Бәріне жариялаймын','Жауап бермеймін']],
+['Достықтағы ең маңызды қасиет қайсы?',['Адалдық','Мақтаншақтық','Бейқамдық','Қулық']],
+['Интернеттегі достыққа қатысты дұрыс қағида?',['Құрметтеп, қауіпсіздікті сақтау','Бейтаныс адамға құпиясөз беру','Досыңның суретін рұқсатсыз тарату','Жеке деректерді бәріне жариялау']]];
+const TEST=[
+['Досың қиын жағдайға түсті. Алдымен не істейсің?',['Шындықты айтып, дұрыс кеңес беремін','Жанына барып, жылы қолдау көрсетемін','Күлдіріп, көңілін көтеремін','Қасында тұрып, шешімді бірге табамын']],
+['Демалыс күні досыңмен не істегің келеді?',['Ашық әңгімелесіп отырғым келеді','Оған дәмді тағам әзірлеймін','Қызық ойын мен серуен ұйымдастырамын','Бірге жоспар құрып, іске асырамыз']],
+['Досың жақсы жаңалық айтты. Сенің реакцияң қандай?',['Шын ниетімен пікір айтамын','Қуанышына ортақтасып, құттықтаймын','Қуанып, секіріп кетемін','Сабырмен тыңдап, қолдаймын']],
+['Дос сенен сыр сұрады. Сен...',['Шындықты жасырмаймын','Мейіріммен тыңдаймын','Әзілмен жеңілдетемін','Сырды берік сақтаймын']],
+['Достар арасында көбіне не істейсің?',['Шыншыл пікір айтамын','Бәрінің көңілін аулаймын','Көңіл-күй сыйлаймын','Жауапкершілікті мойныма аламын']],
+['Достарың сені қандай деп сипаттайды?',['Тура және әділ','Жылы және мейірімді','Әзілқой және жарқын','Берік және сенімді']],
+['Дос ренжіп қалды. Қалай жарасасың?',['Қатемді мойындап, кешірім сұраймын','Құшақтап, ұғынуға тырысамын','Күлкі арқылы жібітемін','Сөзбен емес, іспен дәлелдеймін']],
+['Топтық жобада сенің рөлің қандай?',['Әділ бағалаушы','Команданың қамқоршысы','Көңіл-күй көтеруші','Уәдені орындаушы']],
+['Досыңа қандай сыйлық берер едің?',['Шынайы сөздер жазылған хат','Өз қолыммен жасаған сыйлық','Күтпеген тосын сыйлық','Ұзақ қолданылатын пайдалы зат']],
+['Достықтағы ең маңызды нәрсе не?',['Адалдық','Қамқорлық','Бірге күлу','Сенім']]];
+const RES=[
+{t:'Адал дос',i:'✨',d:'Сен шындықты сыйлайтын, достарына әрқашан ашық адамсың. Сенің сөзің – сенімнің кепілі, ал кеңесің жүректен шығады.',s:['Шыншылдық','Әділдік','Тура айтуға батылдық'],a:'Шындықты айтқанда мейіріммен айт – сонда сөзің жараламай, жол көрсетеді.'},
+{t:'Қамқор дос',i:'🌸',d:'Сен достарыңның көңіл-күйін алыстан сезесің. Қасыңда жылы әрі қауіпсіз болады, өйткені сен әрқашан көмекке дайынсың.',s:['Жанашырлық','Мейірімділік','Жақсы тыңдаушылық'],a:'Өзіңнің де демалуға және көмек сұрауға құқығың бар екенін ұмытпа.'},
+{t:'Көңілді дос',i:'🎈',d:'Сен ортаға қуаныш пен күлкі әкелесің. Сенімен ең ауыр сәттің өзі жеңілдей түседі, ал кез келген кездесу мерекеге айналады.',s:['Әзіл мен энергия','Жаңа достар табу','Оптимизм'],a:'Кейде достың тек тыңдап, қасында үнсіз отыруын қажет ететінін есіңде ұста.'},
+{t:'Сенімді дос',i:'🛡️',d:'Сен уәдеңде тұратын, сыр сақтайтын тірексің. Достарың қиын сәтте саған сүйенуге болатынын жақсы біледі.',s:['Тұрақтылық','Жауапкершілік','Сыр сақтау'],a:'Сенімділікпен бірге эмоцияңды да ашық көрсетуге тырыс – достарың оны бағалайды.'}];
+const TPL=[{n:'Лаванда',b:'linear-gradient(135deg,#c4b5fd,#f9a8d4)',e:'💜'},{n:'Аспан',b:'linear-gradient(135deg,#93c5fd,#c4b5fd)',e:'☁️'},{n:'Раушан',b:'linear-gradient(135deg,#fbcfe8,#fde68a)',e:'🌸'},{n:'Жұлдыз',b:'linear-gradient(135deg,#a5b4fc,#99f6e4)',e:'⭐'}];
+const MSG=['Сен менің өмірімдегі ең жақсы досымсың. Қасымда болғаның үшін рақмет!','Достығымыз мәңгі жасай берсін! Сенімен бірге әрбір күн қызық.','Қиын кезде жанымнан табылғаның үшін алғысым шексіз.','Сенің күлкің – менің ең жақсы көңіл-күйім. Әрдайым осындай бол!'];
+const played=s=>Object.values(s.completed).filter(n=>n>0).length;
+const ACH=[
+['Алғашқы қадам','Бірінші ойынды аяқта','🌱',s=>played(s)>=1],['Достық білгірі','Викторинада 100+ ұпай жина','🧠',s=>s.bestQuiz>=100],
+['Мінсіз дос','Викторинада 150 ұпай жина','🏆',s=>s.bestQuiz>=150],['Жады мықты','Жад ойынын жеңіспен аяқта','🃏',s=>(s.completed.memory||0)>0],
+['Өзіңді таны','Тестті аяқта','🔮',s=>(s.completed.test||0)>0],['Хат жазушы','Открытканы көшір немесе басып шығар','💌',s=>s.postcards>0],
+['Достық әлемінің жұлдызы','Барлық 3 ойынды аяқта','⭐',s=>played(s)>=3],['300 ұпай','Барлығы 300 ұпай жина','💎',s=>s.points>=300]];
+const CH=['Бүгін досыңа жылы сөз жаз.','Досыңа «рақмет» де және неге екенін түсіндір.','Көптен бері хабарласпаған досыңа қоңырау шал.','Досыңның жетістігін шын жүректен құттықта.','Бүгін досыңды ұзақ және зейін қойып тыңда.','Досыңа кішкентай тосын сый жаса.','Жаңа адаммен таныс болып, достасуға тырыс.'];
+const LINKS=[['/','Басты бет'],['/profile','Профиль'],['/quiz','Викторина'],['/test','Тест'],['/memory','Жад'],['/letter','Хат'],['/progress','Жетістіктер'],['/about','Жоба туралы']];
+
+/* ---------- STATE & HELPERS ---------- */
+const KEY='friendship-world:v1';
+const INIT={name:'',points:0,completed:{},bestQuiz:0,postcards:0,challengeDone:'',players:[{name:'Айгерім',points:240},{name:'Бекзат',points:170},{name:'Дана',points:90}],theme:'light',sound:true};
+let S;try{S=Object.assign({},INIT,JSON.parse(localStorage.getItem(KEY)))}catch(e){S=Object.assign({},INIT)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const level=p=>Math.floor(p/100)+1,today=()=>new Date().toISOString().slice(0,10);
+const bar=v=>`<div class="bar"><div style="width:${Math.min(100,v)}%"></div></div>`;
+function toast(t){const d=document.createElement('div');d.className='toast glass';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3200)}
+function beep(f,d){if(!S.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);setTimeout(()=>c.close(),d*1000+100)}catch(e){}}
+const play=k=>k=='ok'?beep(700,.12):k=='bad'?beep(220,.12):beep(880,.4);
+function confetti(){const w=document.createElement('div');w.className='cf';const cs=['#a78bfa','#f9a8d4','#93c5fd','#fde68a'];
+ for(let i=0;i<70;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${cs[i%4]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;w.appendChild(e)}
+ document.body.appendChild(w);setTimeout(()=>w.remove(),4500)}
+function record(game,pts,q){S.points+=pts;S.completed[game]=(S.completed[game]||0)+1;if(q!==undefined)S.bestQuiz=Math.max(S.bestQuiz,q);save();toast('+'+pts+' ұпай жиналды!')}
+const head=(t,s)=>`<div class="head"><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div>`;
+
+/* ---------- CHROME ---------- */
+$('#yr').textContent=new Date().getFullYear();
+$('#links').innerHTML=LINKS.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('');
+$('#links').onclick=()=>$('#links').classList.remove('open');
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+function chrome(){document.documentElement.classList.toggle('dark',S.theme=='dark');$('#thm').textContent=S.theme=='dark'?'☀️':'🌙';$('#snd').textContent=S.sound?'🔊':'🔇'}
+$('#thm').onclick=()=>{S.theme=S.theme=='dark'?'light':'dark';save();chrome()};
+$('#snd').onclick=()=>{S.sound=!S.sound;save();chrome()};
+$('.fl').innerHTML=[[8,12,'💜',34],[88,18,'⭐',44],[15,70,'✨',30],[82,62,'💜',50],[50,88,'⭐',36],[30,35,'✨',28],[70,30,'💜',32],[93,85,'✨',40]].map((f,i)=>`<i style="left:${f[0]}%;top:${f[1]}%;font-size:${f[3]}px;animation-delay:${i*.7}s">${f[2]}</i>`).join('');
+setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),400)},700);
+
+/* ---------- VIEWS ---------- */
+let timer=null,Q=null,T=null,M=null;
+function home(){
+ const cards=[['/quiz','🧠','Достық викторинасы','15 сұрақ арқылы достық туралы біліміңді сына.'],['/test','🔮','Сен қандай доссың?','10 сұрақ және 4 мінез түрі.'],['/memory','🃏','Жад ойыны','8 жұп картаны ең аз қадаммен тап.'],['/letter','💌','Досқа хат','Әдемі открытка жасап, досыңа жібер.'],['/progress','🏆','Жетістіктер','Деңгей, белгілер және күндік тапсырма.']];
+ const st=[['15','викторина сұрағы'],['10','тест сұрағы'],['8','карта жұбы'],[level(S.points),'сенің деңгейің']];
+ app.innerHTML=`<section class="hero"><div><h1>Достық әлеміне қош келдің!</h1><p>Достықты таны. Досыңды түсін. Бірге ойна!</p><span class="pulse"><a class="btn" style="padding:16px 40px;font-size:1.1rem" href="#/quiz">Ойынды бастау</a></span></div>
+ <div class="art" aria-hidden="true"><i class="glass" style="left:6%;top:12%">👭</i><i class="glass" style="right:6%;bottom:8%;animation-delay:1s">💗</i>🤝</div></section>
+ <div class="grid">${cards.map(c=>`<a class="card glass" href="#${c[0]}"><span class="big">${c[1]}</span><b>${c[2]}</b><span>${c[3]}</span></a>`).join('')}</div>
+ <section class="stats glass">${st.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</section>`}
+
+function profile(edit){
+ const un=ACH.filter(a=>a[3](S)),games=Object.values(S.completed).reduce((a,b)=>a+b,0);
+ let h=head('Профиль')+`<div class="wrap"><div class="glass pad" style="padding:16px;margin-bottom:16px;font-size:.9rem">ℹ️ Бұл – жергілікті демо-профиль. Деректер тек осы браузерде (LocalStorage) сақталады, қауіпсіз сервер авторизациясы емес.</div><div class="glass pad">`;
+ if(!S.name||edit){h+=`<form id="pf"><label for="nm">Пайдаланушы есімі</label><input id="nm" class="input" maxlength="20" placeholder="Мысалы: Айгерім" value="${esc(S.name)}"><div class="err" id="pe"></div><button class="btn mt" type="submit">${S.name?'Сақтау':'Демо-аккаунт жасау'}</button></form>`}
+ else{h+=`<div class="row" style="justify-content:flex-start;gap:16px"><div class="av">${esc(S.name[0].toUpperCase())}</div><div><h2 style="font-weight:900">${esc(S.name)}</h2>Деңгей ${level(S.points)}</div><button class="ghost" style="margin-left:auto" onclick="profile(true)">Өзгерту</button></div>
+ <div class="grid mt" style="grid-template-columns:repeat(3,1fr);text-align:center">${[[S.points,'ұпай'],[games,'аяқталған ойын'],[un.length,'жетістік']].map(x=>`<div class="glass" style="padding:12px"><b style="font-size:1.6rem">${x[0]}</b><div style="font-size:.8rem">${x[1]}</div></div>`).join('')}</div>
+ <h3 class="mt">Жетістіктер</h3><div>${un.length?un.map(a=>`<span class="tag">${a[2]} ${a[0]}</span>`).join(''):'<p>Әзірге жетістік жоқ. <a href="#/quiz" style="color:#7c3aed;font-weight:800">Ойын бастап көр!</a></p>'}</div>`}
+ h+=`</div><div class="c mt"><button class="ghost" style="color:#e11d48;border-color:#fda4af" onclick="resetAll()">🗑️ Прогресті тазарту</button></div></div>`;
+ app.innerHTML=h;const f=$('#pf');
+ if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim();
+  if(!/^[\p{L}\p{N} _-]{2,20}$/u.test(v)){$('#pe').textContent='Есім 2–20 таңба болуы керек (әріп, сан, бос орын, _ немесе -).';return}
+  S.name=v;save();toast('Профиль сақталды ✓');profile()}}
+function resetAll(){if(confirm('Барлық прогресс өшіріледі. Жалғастырасыз ба?')){const t=S.theme,s=S.sound;S=Object.assign({},INIT,{theme:t,sound:s,completed:{}});save();toast('Прогресс тазартылды');profile()}}
+
+function quiz(){
+ if(!Q)Q={i:0,s:0,p:null,it:QUIZ.map(x=>({q:x[0],ok:x[1][0],o:shuffle(x[1])}))};
+ const n=Q.it.length;let h=head('Достық викторинасы','15 сұрақ · әр дұрыс жауап үшін 10 ұпай')+'<div class="wrap">';
+ if(Q.i>=n){const s=Q.s;h+=`<div class="glass pad c"><div style="font-size:4rem">${s>=130?'🏆':s>=80?'🌟':'💪'}</div><h2 style="font-size:2.4rem;font-weight:900">${s} / ${n*10}</h2><p style="margin:14px 0">${s>=130?'Тамаша! Сен нағыз достық білгірісің!':s>=80?'Жақсы нәтиже! Тағы бір рет көріп көр.':'Жаман емес! Қайталап, жақсарта аласың.'}</p><button class="btn" onclick="Q=null;quiz()">🔄 Қайта бастау</button></div>`}
+ else{const c=Q.it[Q.i];h+=`<div class="glass pad"><div class="row"><b>Сұрақ ${Q.i+1} / ${n}</b><b>Ұпай: ${Q.s}</b></div>${bar(Q.i/n*100)}<h2 style="margin:22px 0 8px;font-size:1.4rem">${c.q}</h2>
+ ${c.o.map((o,k)=>`<button class="opt ${Q.p!==null&&o==c.ok?'ok':Q.p===o?'bad':''}" ${Q.p!==null?'disabled':''} onclick="qa(${k})"><span>${o}</span><span>${Q.p!==null&&o==c.ok?'✅':Q.p===o?'❌':''}</span></button>`).join('')}
+ ${Q.p!==null?`<div class="row mt"><b>${Q.p==c.ok?'Дұрыс! +10 ұпай 🎉':'Қате. Дұрыс жауап: '+c.ok}</b><button class="btn" onclick="qn()">${Q.i==n-1?'Нәтиже':'Келесі'}</button></div>`:''}</div>`}
+ app.innerHTML=h+'</div>';if(Q.i>=n&&Q.s>=80)confetti()}
+function qa(k){if(Q.p!==null)return;const c=Q.it[Q.i];Q.p=c.o[k];if(Q.p==c.ok){Q.s+=10;play('ok')}else play('bad');quiz()}
+function qn(){if(Q.i==Q.it.length-1){record('quiz',Q.s,Q.s);play('win')}Q.i++;Q.p=null;quiz()}
+
+function test(){
+ if(!T)T={i:0,c:[0,0,0,0],it:TEST.map(x=>({q:x[0],o:shuffle(x[1].map((t,y)=>({t,y})))}))};
+ let h=head('Сен қандай доссың?','10 сұраққа жауап беріп, достық мінезіңді анықта')+'<div class="wrap">';
+ if(T.i>=T.it.length){const r=RES[T.c.indexOf(Math.max(...T.c))];
+  h+=`<div class="glass c" style="overflow:hidden"><div style="background:linear-gradient(90deg,#a78bfa,#f9a8d4);font-size:4.5rem;padding:26px">${r.i}</div><div class="pad"><h2 style="font-size:2rem;font-weight:900">${r.t}</h2><p style="margin:14px 0">${r.d}</p><div>${r.s.map(s=>`<span class="tag">${s}</span>`).join('')}</div><p class="glass" style="padding:14px;margin-top:16px;font-weight:700;font-size:.9rem">💡 Кеңес: ${r.a}</p><button class="btn mt" onclick="T=null;test()">🔄 Қайта өту</button></div></div>`}
+ else{const c=T.it[T.i];h+=`<div class="glass pad"><b>Сұрақ ${T.i+1} / ${T.it.length}</b>${bar(T.i/T.it.length*100)}<h2 style="margin:22px 0 8px;font-size:1.4rem">${c.q}</h2>${c.o.map(o=>`<button class="opt" onclick="ta(${o.y})">${o.t}</button>`).join('')}</div>`}
+ app.innerHTML=h+'</div>'}
+function ta(y){T.c[y]++;T.i++;play('ok');if(T.i==T.it.length){record('test',20);play('win')}test()}
+
+function memory(){
+ const IC=['💜','⭐','😊','🎁','☀️','🎵','🌸','🐱'];
+ M={d:shuffle([0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7]),o:[],m:[],mv:0,t:0,on:false,lock:false};
+ app.innerHTML=head('Достық жад ойыны','Бірдей карталарды тауып, 8 жұпты жина')+`<div class="wrap c"><div style="margin-bottom:16px"><span class="glass pill">⏱️ <span id="tm">0:00</span></span> <span class="glass pill">👆 Қадам: <span id="mv">0</span></span> <button class="ghost" onclick="memory()">🔄 Қайта</button></div>
+ <div class="mem">${M.d.map((k,i)=>`<button class="mc" aria-label="Карта" onclick="mc(${i})"><div class="mi"><div class="f">❔</div><div class="b">${IC[k]}</div></div></button>`).join('')}</div><div id="win"></div></div>`;
+ clearInterval(timer)}
+function mc(i){
+ const cs=document.querySelectorAll('.mc');
+ if(M.lock||M.o.includes(i)||M.m.includes(i))return;
+ if(!M.on){M.on=true;timer=setInterval(()=>{M.t++;const e=$('#tm');if(e)e.textContent=Math.floor(M.t/60)+':'+String(M.t%60).padStart(2,'0')},1000)}
+ M.o.push(i);cs[i].classList.add('up');
+ if(M.o.length==2){M.mv++;$('#mv').textContent=M.mv;const[a,b]=M.o;
+  if(M.d[a]==M.d[b]){M.m.push(a,b);cs[a].classList.add('m');cs[b].classList.add('m');M.o=[];play('ok');
+   if(M.m.length==16){clearInterval(timer);const sc=Math.max(20,150-M.mv*3-Math.floor(M.t/2));record('memory',sc);play('win');confetti();
+    $('#win').innerHTML=`<div class="glass pad mt"><h2 style="font-weight:900">Жеңіс! 🎉</h2><p style="margin:8px 0">Қадам: ${M.mv} · Уақыт: ${M.t} с · Ұпай: <b>${sc}</b></p><button class="btn" onclick="memory()">🔄 Қайта ойнау</button></div>`}}
+  else{M.lock=true;play('bad');setTimeout(()=>{cs[a].classList.remove('up');cs[b].classList.remove('up');M.o=[];M.lock=false},800)}}}
+
+function letter(){
+ let tp=0;
+ app.innerHTML=head('Досқа хат','Открытка жасап, көшір немесе басып шығар')+`<div class="two"><div class="glass pad stack">
+ <div><label for="fr">Досыңның есімі</label><input id="fr" class="input" maxlength="30"></div>
+ <div><label for="ms">Хабарлама</label><textarea id="ms" class="input" style="height:120px" maxlength="400"></textarea><div style="text-align:right;font-size:.8rem" id="cnt">0/400</div></div>
+ <div><b>Дайын хабарламалар</b>${MSG.map((m,i)=>`<button class="ghost" style="display:block;text-align:left;border-radius:14px;margin-top:8px;font-size:.85rem" onclick="pickMsg(${i})">${m}</button>`).join('')}</div>
+ <div><b>Үлгі</b><div style="margin-top:8px">${TPL.map((t,i)=>`<button class="ghost tp" style="background:${t.b};margin:3px;color:#1e293b" data-i="${i}">${t.e} ${t.n}</button>`).join('')}</div></div>
+ <div class="err" id="le"></div><div><button class="btn" id="cp">📋 Көшіру</button> <button class="ghost" id="pr">🖨️ Басып шығару</button></div></div>
+ <div class="print-area"><div class="pc" id="pc" style="background:${TPL[0].b}"><div style="font-size:3rem" id="pe2">${TPL[0].e}</div><div><h3 style="font-size:1.5rem;font-weight:900" id="pn">Досым, сәлем!</h3><p id="pm">Хабарламаң осы жерде көрінеді...</p></div><div style="text-align:right;font-weight:800">💜 Сенің досың</div></div></div></div>`;
+ const fr=$('#fr'),ms=$('#ms');
+ const upd=()=>{$('#pn').textContent=(fr.value.trim()||'Досым')+', сәлем!';$('#pm').textContent=ms.value.trim()||'Хабарламаң осы жерде көрінеді...';$('#cnt').textContent=ms.value.length+'/400'};
+ fr.oninput=ms.oninput=upd;window.pickMsg=i=>{ms.value=MSG[i];upd()};
+ document.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{tp=+b.dataset.i;$('#pc').style.background=TPL[tp].b;$('#pe2').textContent=TPL[tp].e;document.querySelectorAll('.tp').forEach(x=>x.style.boxShadow='');b.style.boxShadow='0 0 0 4px #a78bfa'});
+ const ok=()=>{const e=$('#le');if(!fr.value.trim()){e.textContent='Досыңның есімін жаз.';return false}if(ms.value.trim().length<5){e.textContent='Хабарлама кемінде 5 таңбадан тұруы керек.';return false}e.textContent='';return true};
+ $('#cp').onclick=async()=>{if(!ok())return;try{await navigator.clipboard.writeText(`${fr.value.trim()}, сәлем!\n\n${ms.value.trim()}\n\n💜 Сенің досың`);S.postcards++;save();toast('Хат көшірілді ✓')}catch(e){toast('Көшіру мүмкін болмады. Мәтінді қолмен таңда.')}};
+ $('#pr').onclick=()=>{if(ok()){S.postcards++;save();window.print()}}}
+function progress(){
+ const l=level(S.points),done=S.challengeDone==today(),g=Object.values(S.completed).reduce((a,b)=>a+b,0);
+ const bd=S.players.filter(p=>p.name!==S.name).concat(S.name?[{name:S.name,points:S.points}]:[]).sort((a,b)=>b.points-a.points);
+ app.innerHTML=head('Жетістіктер мен рейтинг')+`<div class="grid" style="grid-template-columns:2fr 1fr"><div class="glass pad"><div class="row"><b>Деңгей ${l}</b><b>${S.points} ұпай</b></div>${bar(S.points%100)}<p style="font-size:.9rem;margin-top:8px">Келесі деңгейге ${100-S.points%100} ұпай қалды · Аяқталған ойындар: ${g} · Викторинаның үздік нәтижесі: ${S.bestQuiz}/150</p></div>
+ <div class="glass pad"><b>Күндік тапсырма</b><p style="margin:12px 0">${CH[Math.floor(Date.now()/864e5)%CH.length]}</p><button class="btn" style="width:100%" ${done?'disabled':''} onclick="chal()">${done?'Бүгін орындалды ✓':'Орындадым (+20)'}</button></div></div>
+ <h2 class="mt" style="font-weight:900">Белгілер</h2><div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${ACH.map(a=>{const o=a[3](S);return`<div class="glass" style="padding:16px;opacity:${o?1:.6}"><div class="row"><span class="big">${a[2]}</span><span>${o?'✅':'🔒'}</span></div><b>${a[0]}</b><div style="font-size:.85rem">${a[1]}</div></div>`}).join('')}</div>
+ <h2 class="mt" style="font-weight:900">Рейтинг</h2><p style="font-size:.9rem;margin:4px 0 12px">Бұл – жергілікті демо деректер, нақты онлайн рейтинг емес.</p>
+ <div class="glass board" style="overflow:hidden">${bd.map((p,i)=>`<div class="${p.name===S.name?'me':''}"><span>${i+1}. ${esc(p.name)}${p.name===S.name?' (сен)':''}</span><span>${p.points}</span></div>`).join('')}</div>`}
+function chal(){if(S.challengeDone==today())return;S.challengeDone=today();S.points+=20;save();toast('Күндік тапсырма орындалды! +20 ұпай');progress()}
+
+function about(){
+ const B=[['Жоба мақсаты','Достықтың маңызын ойын арқылы түсіндіру және жастарға шынайы достық құндылықтарын ұғындыру.'],['Негізгі міндеттер',['Достық тақырыбында викторина мен тест әзірлеу','Жад ойыны арқылы зейінді дамыту','Досқа арналған открытка жасау мүмкіндігін беру','Ұпай, деңгей және жетістік жүйесімен қызығушылықты арттыру']],['Достықтың әлеуметтік маңызы','Шынайы достық адамның психологиялық саулығын нығайтады, жалғыздық сезімін азайтады, ынтымақ пен өзара құрмет мәдениетін қалыптастырады.'],['Қолданылған технологиялар',['HTML5','CSS3','JavaScript (ES6)','LocalStorage','Web Audio API','CSS анимациялары']],['Негізгі мүмкіндіктер',['5 жұмыс істейтін бөлім: викторина, тест, жад ойыны, хат, жетістіктер','Қараңғы және жарық тақырып','Дыбыс әсерлерін қосу/өшіру','Прогрестің LocalStorage-та сақталуы','Мобильді құрылғыларға бейімделген дизайн']],['Автор туралы ақпарат','Аты-жөні: [Автордың аты-жөні] · Университет: [Университет атауы] · Топ: [Топ] · Жетекші: [Жетекшінің аты-жөні]'],['Қорытынды','Жоба достықты ойын форматында насихаттап, пайдаланушыға өз достық қарым-қатынасын бағалауға және нығайтуға көмектеседі.']];
+ app.innerHTML=head('Жоба туралы','Достық әлемі – Достықтың күшін ашыңыз')+`<div class="wrap stack">${B.map(b=>`<section class="glass pad"><h2 style="margin-bottom:8px;font-weight:900">${b[0]}</h2>${Array.isArray(b[1])?`<ul style="padding-left:20px">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${b[1]}</p>`}</section>`).join('')}</div>`}
+function notFound(){app.innerHTML=`<div class="glass pad c wrap"><div style="font-size:3rem">🔍</div><p style="margin:14px 0;font-weight:800">Бет табылмады</p><a class="btn" href="#/">Басты бетке</a></div>`}
+
+/* ---------- ROUTER ---------- */
+const R={'/':home,'/profile':()=>profile(),'/quiz':quiz,'/test':test,'/memory':memory,'/letter':letter,'/progress':progress,'/about':about};
+function route(){
+ clearInterval(timer);const p=location.hash.slice(1)||'/';
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+p));
+ app.style.animation='none';app.offsetHeight;app.style.animation='';
+ (R[p]||notFound)();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);chrome();route();
+</script>
+</body>
+</html>
